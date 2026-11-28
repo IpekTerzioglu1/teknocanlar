@@ -1,23 +1,18 @@
 # teknocanlar
 
 ## Özet
-Bu araç bütçe düzenlemesi ve bankacılık promosyonlarına erişim kolaylığı sağlayacak. Kullanıcıların harcama alışkanlıklarına bakarak bankanın sunduğu kampanyaları kişiye özel öneri olarak sıralayacak. Bütçe düzenlemesi kısmında faturalar, mobil ödemeler, kredi kartı ödemeleri tarihleri tutulacak ve de aile planlaması seçeneği olacak. 
 
 ## Kullanılacak Teknolojiler
 1. ML
-2. NLP
-   - Kelimeleri anlamına göre değerlendirip buna uygun kampanya bulması sağlanacak.
-3. Data Mining
-   - Scraper kullanıllarak internetten bilgi alıp işlenecek.
-4. Database
+2. Database
    - PostgreSQL
-5. C++
-6. Proje yönetimi için Git&GitHub kullanılacak.
 
 ## RoadMap
-1. Database şeması oluşturulacak.(users, payments, campaigns...)
-2. Database relationships birbirine bağlı olan verilerin arasındaki ilişkilerin belirlenmesi.-->PostgreSQL-->Bu dataların AES-256 kullanılarak şifrelenmesi.
-3. Scraperın geliştirilmesi, çekilen verilerin düzenlenip aktarımı için pipeline kurulması.
-4. NLP ile metin analizi yapıldıktan sonra c++ ile yazılan algoritmalardan bu verilerin geçirilmesi. (c++ düşük ram belleği kullanmak için)
-5. Mobil bankacılıklara erişim lisansımız olmadığı için mock data oluşturacağız bireyler için.(bu ya kendin bir sanal bankacılık ya da mock datasetler oluşturularak yapılabilir)
-6. Kimlik doğrulama ve aile birikim yönetimi sistemlerinin eklenmesi.
+1. Tefastan verileri çekicez
+2. Verileri temizleyeceğiz ki modele uygun olsun. (hatalar, eksikler düzeltilecek)
+3. Temiz verileri databasede depolayacağız.
+4. Sadece fonların fiyatlarını (temizlenmiş verilerden bahsediyorum) bilmek yetmiyor. 2 şey var. 1.si: Bu verilerden yeni veriler de türetmek lazım. örneğin bi fonun sadece fiyatını bilmek yetmiyor. pahalı mı ucuz mu belli değil. bi anlam ifade etmiyor. Dün bugüne göre yüzde kaç değişti, Son 5 günde yüzde kaç değişti gibi şeyler de türetmemiz lazım. 2.si: ya başka bilgilere de ihtiyacımız onu asmin yazsın
+5. Modeli eğitme:
+   diyelim ki elimizde 1 yıllık veri var. ilk 6 aylık veriyi (her günü) sonuçlarıyla birlikte modele veriyoruz (düştü mü düşmedi mi sonuçlarıyla). sonra son 6 aylık veriyi sonuçları olmadan veriyoruz ve model her günü (fon düştü mü düşmedi mi) tahmin üretiyor. tahminleri gerçek sonuçlarla uyuşuyor mu diye bakıyoruz.  bu testin sonucunda çıkan doğruluk oranıyla napıcaz anlamadım.
+   bizim model her gün tahmin oluşturacak. bi gün tahmin yaptı, sonraki gün gelince tahmini gerçek sonuçla karşılaştırabilicez.
+
